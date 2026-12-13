@@ -73,12 +73,96 @@
 
     /* Contenu principal : décalé pour ne pas passer sous la bannière */
     main {
-      min-height: 100vh;
-      box-sizing: border-box;
       padding-top: 64px;
+    }
+
+    /* Section Thym */
+    .game {
+      position: relative;
+      margin: 24px 14px;
+      padding: 24px 30px 30px;
+      background: #2e6a3a;
+    }
+
+    .game-logo {
+      display: block;
+      height: 80px;
+      width: auto;
+      margin-bottom: 18px;
+    }
+
+    .carousel {
       display: flex;
-      align-items: center;
-      justify-content: center;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel-item {
+      flex: 0 0 auto;
+      width: 436px;
+      max-width: 85%;
+      aspect-ratio: 16 / 9;
+      scroll-snap-align: start;
+      border: 0;
+      object-fit: cover;
+      background: #000;
+    }
+
+    /* Flèche : à droite par défaut, à gauche une fois au bout du carousel */
+    .carousel-wrap {
+      position: relative;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      transform: translateY(-50%);
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      line-height: 0;
+    }
+
+    .carousel-arrow img {
+      width: 64px;
+      height: 64px;
+      display: block;
+      transition: transform 0.15s ease;
+    }
+
+    .carousel-arrow:hover img {
+      transform: scale(1.1);
+    }
+
+    .carousel-arrow[hidden] {
+      display: none;
+    }
+
+    .carousel-arrow:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 4px;
+      border-radius: 50%;
+    }
+
+    .carousel-arrow.at-end {
+      right: auto;
+      left: 14px;
+    }
+
+    .carousel-arrow.at-end img {
+      transform: scaleX(-1);
+    }
+
+    .carousel-arrow.at-end:hover img {
+      transform: scaleX(-1) scale(1.1);
     }
 
     @media (max-width: 480px) {
@@ -86,6 +170,10 @@
       .banner-name { font-size: 22px; }
       .banner-links { gap: 8px; }
       .banner-links img { height: 32px; width: 32px; }
+
+      .game { padding: 18px 16px 22px; }
+      .game-logo { height: 60px; }
+      .carousel-arrow img { width: 48px; height: 48px; }
     }
   </style>
 </head>
@@ -108,8 +196,64 @@
   </header>
 
   <main>
-    <h1>hello world</h1>
+    <section class="game">
+      <img class="game-logo" src="images/thym-logo.png" alt="Thym">
+
+      <div class="carousel-wrap">
+        <div class="carousel" id="carousel">
+          <iframe class="carousel-item"
+                  src="https://www.youtube.com/embed/qaAaWKnLeIo?si=PQor1f-nVveUxj5k"
+                  title="Thym - Prototype"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen></iframe>
+          <img class="carousel-item" src="images/thym-screenshot-1.jpg" alt="Thym : combat dans une clairière">
+          <img class="carousel-item" src="images/thym-screenshot-2.jpg" alt="Thym : choix de récompense">
+          <img class="carousel-item" src="images/thym-screenshot-3.jpg" alt="Thym : explosion de plantes en combat">
+          <img class="carousel-item" src="images/thym-screenshot-4.jpg" alt="Thym : sac et jardin de plantes">
+          <img class="carousel-item" src="images/thym-screenshot-5.jpg" alt="Thym : combat contre un boss">
+        </div>
+
+        <button class="carousel-arrow" id="carousel-arrow" type="button" aria-label="Voir la suite">
+          <img src="images/arrow.png" alt="">
+        </button>
+      </div>
+    </section>
   </main>
+
+  <script>
+    const carousel = document.getElementById("carousel");
+    const arrow = document.getElementById("carousel-arrow");
+
+    // Vrai quand le carousel est scrollé jusqu'au bout
+    function isAtEnd() {
+      return carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 4;
+    }
+
+    // Met la flèche à gauche (et retournée) au bout du carousel, à droite sinon
+    function updateArrow() {
+      // Tout tient à l'écran : pas besoin de flèche
+      arrow.hidden = carousel.scrollWidth <= carousel.clientWidth + 4;
+      const atEnd = isAtEnd();
+      arrow.classList.toggle("at-end", atEnd);
+      arrow.setAttribute("aria-label", atEnd ? "Revenir au début" : "Voir la suite");
+    }
+
+    arrow.addEventListener("click", () => {
+      if (isAtEnd()) {
+        carousel.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        const step = carousel.querySelector(".carousel-item").offsetWidth + 16;
+        carousel.scrollBy({ left: step, behavior: "smooth" });
+      }
+    });
+
+    carousel.addEventListener("scroll", updateArrow, { passive: true });
+    window.addEventListener("resize", updateArrow);
+    window.addEventListener("load", updateArrow);
+    updateArrow();
+  </script>
 
 </body>
 </html>
