@@ -4,20 +4,112 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&display=swap" rel="stylesheet">
+
   <style>
     html, body {
-      height: 100%;
       margin: 0;
     }
+
     body {
+      font-family: system-ui, sans-serif;
+    }
+
+    /* Bannière fixe en haut de la page */
+    .banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      box-sizing: border-box;
+      height: 64px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #e55a1f;
+      border-top: 3px solid #1f1f1f;
+    }
+
+    .banner-name {
+      font-family: "Darumadrop One", system-ui, sans-serif;
+      font-size: 28px;
+      color: #4a1a08;
+      text-decoration: none;
+    }
+
+    .banner-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .banner-links a {
+      display: block;
+      line-height: 0;
+      border-radius: 8px;
+    }
+
+    .banner-links a:focus-visible,
+    .banner-name:focus-visible {
+      outline: 3px solid #1f1f1f;
+      outline-offset: 3px;
+    }
+
+    .banner-links img {
+      height: 38px;
+      width: 38px;
+      object-fit: contain;
+      transition: transform 0.15s ease;
+    }
+
+    .banner-links a:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Contenu principal : décalé pour ne pas passer sous la bannière */
+    main {
+      min-height: 100vh;
+      box-sizing: border-box;
+      padding-top: 64px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: system-ui, sans-serif;
+    }
+
+    @media (max-width: 480px) {
+      .banner { padding: 0 14px; }
+      .banner-name { font-size: 22px; }
+      .banner-links { gap: 8px; }
+      .banner-links img { height: 32px; width: 32px; }
     }
   </style>
 </head>
 <body>
-  <h1>hello world</h1>
+
+  <header class="banner">
+    <a class="banner-name" href="#">Mayeul Ferrand</a>
+
+    <nav class="banner-links">
+      <a href="https://becquerelboy.itch.io/" target="_blank" rel="noopener noreferrer" aria-label="itch.io">
+        <img src="images/itch.webp" alt="itch.io">
+      </a>
+      <a href="https://www.instagram.com/mayeul.exe/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <img src="images/instagram.png" alt="Instagram">
+      </a>
+      <a href="https://store.steampowered.com/app/5085150/Thym/" target="_blank" rel="noopener noreferrer" aria-label="Steam">
+        <img src="images/steam.webp" alt="Steam">
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>hello world</h1>
+  </main>
+
 </body>
 </html>
