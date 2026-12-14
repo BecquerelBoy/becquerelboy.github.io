@@ -114,7 +114,7 @@
       background: #000;
     }
 
-    /* Flèche : à droite par défaut, à gauche une fois au bout du carousel */
+    /* Flèches : une à gauche, une à droite (masquées au début / à la fin) */
     .carousel-wrap {
       position: relative;
     }
@@ -131,6 +131,11 @@
       line-height: 0;
     }
 
+    .carousel-arrow.prev {
+      right: auto;
+      left: 14px;
+    }
+
     .carousel-arrow img {
       width: 64px;
       height: 64px;
@@ -140,6 +145,14 @@
 
     .carousel-arrow:hover img {
       transform: scale(1.1);
+    }
+
+    .carousel-arrow.prev img {
+      transform: scaleX(-1);
+    }
+
+    .carousel-arrow.prev:hover img {
+      transform: scaleX(-1) scale(1.1);
     }
 
     .carousel-arrow[hidden] {
@@ -152,17 +165,27 @@
       border-radius: 50%;
     }
 
-    .carousel-arrow.at-end {
-      right: auto;
-      left: 14px;
+    /* Dernière tuile du carousel : lien vers la page Thym */
+    .carousel-more {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      background: rgba(255, 255, 255, 0.55);
+      color: #2e6a3a;
+      font-size: 22px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease;
     }
 
-    .carousel-arrow.at-end img {
-      transform: scaleX(-1);
+    .carousel-more:hover {
+      background: rgba(255, 255, 255, 0.75);
     }
 
-    .carousel-arrow.at-end:hover img {
-      transform: scaleX(-1) scale(1.1);
+    .carousel-more:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
     }
 
     @media (max-width: 480px) {
@@ -213,9 +236,13 @@
           <img class="carousel-item" src="images/thym-screenshot-3.jpg" alt="Thym : explosion de plantes en combat">
           <img class="carousel-item" src="images/thym-screenshot-4.jpg" alt="Thym : sac et jardin de plantes">
           <img class="carousel-item" src="images/thym-screenshot-5.jpg" alt="Thym : combat contre un boss">
+          <a class="carousel-item carousel-more" href="thym.html">Voir plus &rarr;</a>
         </div>
 
-        <button class="carousel-arrow" id="carousel-arrow" type="button" aria-label="Voir la suite">
+        <button class="carousel-arrow prev" id="arrow-prev" type="button" aria-label="Image précédente">
+          <img src="images/arrow.png" alt="">
+        </button>
+        <button class="carousel-arrow next" id="arrow-next" type="button" aria-label="Image suivante">
           <img src="images/arrow.png" alt="">
         </button>
       </div>
@@ -224,35 +251,42 @@
 
   <script>
     const carousel = document.getElementById("carousel");
-    const arrow = document.getElementById("carousel-arrow");
+    const arrowPrev = document.getElementById("arrow-prev");
+    const arrowNext = document.getElementById("arrow-next");
 
-    // Vrai quand le carousel est scrollé jusqu'au bout
+    // Vrai quand le carousel est tout au début / tout au bout
+    function isAtStart() {
+      return carousel.scrollLeft <= 4;
+    }
+
     function isAtEnd() {
       return carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 4;
     }
 
-    // Met la flèche à gauche (et retournée) au bout du carousel, à droite sinon
-    function updateArrow() {
-      // Tout tient à l'écran : pas besoin de flèche
-      arrow.hidden = carousel.scrollWidth <= carousel.clientWidth + 4;
-      const atEnd = isAtEnd();
-      arrow.classList.toggle("at-end", atEnd);
-      arrow.setAttribute("aria-label", atEnd ? "Revenir au début" : "Voir la suite");
+    // Flèche gauche masquée au début, flèche droite masquée au bout
+    function updateArrows() {
+      const fits = carousel.scrollWidth <= carousel.clientWidth + 4;
+      arrowPrev.hidden = fits || isAtStart();
+      arrowNext.hidden = fits || isAtEnd();
     }
 
-    arrow.addEventListener("click", () => {
-      if (isAtEnd()) {
-        carousel.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        const step = carousel.querySelector(".carousel-item").offsetWidth + 16;
-        carousel.scrollBy({ left: step, behavior: "smooth" });
-      }
+    // Largeur d'un élément + espace entre deux éléments
+    function stepSize() {
+      return carousel.querySelector(".carousel-item").offsetWidth + 16;
+    }
+
+    arrowPrev.addEventListener("click", () => {
+      carousel.scrollBy({ left: -stepSize(), behavior: "smooth" });
     });
 
-    carousel.addEventListener("scroll", updateArrow, { passive: true });
-    window.addEventListener("resize", updateArrow);
-    window.addEventListener("load", updateArrow);
-    updateArrow();
+    arrowNext.addEventListener("click", () => {
+      carousel.scrollBy({ left: stepSize(), behavior: "smooth" });
+    });
+
+    carousel.addEventListener("scroll", updateArrows, { passive: true });
+    window.addEventListener("resize", updateArrows);
+    window.addEventListener("load", updateArrows);
+    updateArrows();
   </script>
 
 </body>

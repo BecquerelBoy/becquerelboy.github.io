@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thym</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #2e6a3a;
+    }
+
+    .logo {
+      width: min(480px, 80vw);
+      height: auto;
+    }
+
+    /* Bouton retour en haut à gauche */
+    .back {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.55);
+      color: #2e6a3a;
+      font-family: system-ui, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .back:hover {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .back:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="index.html">&larr; Retour</a>
+
+  <img class="logo" src="images/thym-logo.png" alt="Thym">
+</body>
+</html>
